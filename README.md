@@ -4,13 +4,12 @@ Opens and saves DayZ and Arma textures (`.paa`) in Paint.NET, so you can edit a 
 
 ## Requirements
 
-- **Paint.NET 5.2 or newer.** Paint.NET 5.2 changed how file type plugins work, and version 3 of this plugin is written for that.
-- On Paint.NET 5.0 or 5.1, use [release 2.0](https://github.com/PackJC/Paint.NET-PAA-PAC-Importer/releases) of this plugin. It can only open files, and it shows normal, specular and ambient shadow maps with their channels mixed up.
+**Paint.NET 5.2 or newer.** That version changed how file type plugins work, so this plugin does not load in 5.0 or 5.1.
 
 ## Installing
 
 1. Close Paint.NET.
-2. Copy `OpenPAA.dll` into the `FileTypes` folder. If an older `OpenPAA.dll` is there, replace it.
+2. Download `OpenPAA.dll` from the [latest release](https://github.com/PackJC/Paint.NET-PAA-PAC-Importer/releases/latest) and copy it into the `FileTypes` folder. If an older `OpenPAA.dll` is there, replace it.
    - Normal install: `C:\Program Files\paint.net\FileTypes`
    - Microsoft Store version: `Documents\paint.net App Files\FileTypes`. Create the folder if it is not there.
 3. Start Paint.NET. `.paa` and `.pac` now appear in the Open dialog, and `.paa` in the Save As dialog.
