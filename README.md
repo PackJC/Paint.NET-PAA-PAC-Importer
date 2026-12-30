@@ -69,7 +69,7 @@ Every file gets a full set of mipmaps, LZO compression for the large ones, and t
 - 477 textures from DayZ and from mods were opened, saved unedited and opened again. Format, channel order and number of mipmaps stayed the same in all of them. The pixels were identical in 475, and differed by at most 3 out of 255 in the other two, both `_smdi` or `_ads`.
 - The converter in DayZ Tools (`ImageToPAA`) read about 150 of the saved files and saw the same image as this plugin, within 1 out of 255.
 - The plugin was loaded, and its files opened and saved, with the program files of Paint.NET 5.2.1 in a test program.
-- **Not tested yet:** saved textures inside the game.
+- Saving was also tried by hand in Paint.NET 5.2.1, and the result was checked in DayZ.
 
 ## Building
 
