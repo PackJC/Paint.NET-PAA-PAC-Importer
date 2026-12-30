@@ -1,26 +1,23 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net7.0</TargetFramework>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <RootNamespace>OpenPAA</RootNamespace>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Version>3.0.0</Version>
+    <Authors>PackJC</Authors>
+    <Product>PAA/PAC file type for Paint.NET</Product>
+    <Description>Opens and saves Arma and DayZ textures (.paa, .pac) in Paint.NET.</Description>
+    <Copyright>Copyright © PackJC. Licensed under the GPL, version 3.</Copyright>
+    <DebugType>embedded</DebugType>
+    <!-- The tests are a project of their own below this folder. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);tests/**</DefaultItemExcludes>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="System.Drawing.Common" Version="7.0.0" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Reference Include="paintdotnet">
-      <HintPath>..\..\..\..\..\Program Files\paint.net\paintdotnet.dll</HintPath>
-    </Reference>
-    <Reference Include="PaintDotNet.Data">
-      <HintPath>..\..\..\..\..\Program Files\paint.net\PaintDotNet.Data.dll</HintPath>
-    </Reference>
-    <Reference Include="PaintDotNet.Effects">
-      <HintPath>..\..\..\..\..\Program Files\paint.net\PaintDotNet.Effects.dll</HintPath>
-    </Reference>
+    <!-- Reference assemblies only. Paint.NET supplies the real ones, so nothing is copied next to the plugin. -->
+    <PackageReference Include="Paint.NET.Plugin.SDK" Version="5.2.1" />
   </ItemGroup>
 
 </Project>
