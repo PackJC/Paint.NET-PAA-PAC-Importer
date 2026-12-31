@@ -7,7 +7,7 @@ public class SavingTests
 {
     public static IEnumerable<object[]> Kinds => Enum.GetValues<TextureKind>().Select(k => new object[] { k });
 
-    /// <summary>The same picture through this encoder and through Bohemia's.</summary>
+    /// <summary>The same picture through this encoder and through the one in Fixtures/make_fixtures.py, which shares no code with it.</summary>
     [Theory]
     [InlineData("color_co")]
     [InlineData("color_mask")]
@@ -27,10 +27,12 @@ public class SavingTests
     [InlineData("normal_novhq")]
     [InlineData("normal_no")]
     [InlineData("normal_ns")]
-    public void MatchesBohemiasConverter(string name, TextureKind? kind = null)
+    public void MatchesAnotherEncoder(string name, TextureKind? kind = null) =>
+        SavesLike(Fixture.Paa(name + ".paa"), name, kind is { } k ? TextureType.Get(k) : TextureType.FromFileName(name + ".paa")!);
+
+    /// <summary>Saves the picture that a file was made from, and checks that the result is as good as the same.</summary>
+    internal static void SavesLike(PaaFile theirs, string name, TextureType type)
     {
-        PaaFile theirs = Fixture.Paa(name + ".paa");
-        TextureType type = kind is { } k ? TextureType.Get(k) : TextureType.FromFileName(name + ".paa")!;
         PaaFile ours = PaaFile.Read(PaaEncoder.Encode(Fixture.Png(name.Split('_')[0] + ".png"), type, theirs.Format));
 
         Assert.Equal(theirs.Format, ours.Format);

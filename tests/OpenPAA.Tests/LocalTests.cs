@@ -80,11 +80,59 @@ public class LocalTests(ITestOutputHelper output)
         Assert.True(problems.IsEmpty, string.Join(Environment.NewLine, problems.Order().Take(40)));
     }
 
+    /// <summary>
+    /// The converter from DayZ Tools makes a file of every kind, and this plugin has to read, recognise and save them the
+    /// same way. They go to a temporary folder: the license of DayZ Tools doesn't let them be in this repository.
+    /// </summary>
+    [Needs("OPENPAA_IMAGETOPAA")]
+    public void MatchesBohemiasConverter()
+    {
+        string folder = Directory.CreateTempSubdirectory("OpenPAA").FullName;
+        try
+        {
+            ConcurrentBag<string> problems = [];
+            string[] names = Fixture.Names("*.paa").Where(n => !n.StartsWith("legacy")).ToArray();
+            Assert.NotEmpty(names);
+            Parallel.ForEach(names, new ParallelOptions { MaxDegreeOfParallelism = 6 }, name =>
+            {
+                try
+                {
+                    File.WriteAllBytes(Path.Combine(folder, name + ".png"), Fixture.Bytes(name.Split('_')[0] + ".png"));
+                    Convert(folder, name + ".png", name + ".paa");
+                    Convert(folder, name + ".paa", name + "-back.png");
+                    PaaFile file = PaaFile.Read(File.ReadAllBytes(Path.Combine(folder, name + ".paa")));
+                    TextureType? type = TextureType.FromFileName(name);
+                    bool alpha = type?.Kind is not (TextureKind.Detail or TextureKind.AmbientShadowHq or TextureKind.NormalVhq);
+                    int largest = Compare.Largest(Fixture.ReadPng(Path.Combine(folder, name + "-back.png")), file.DecodePicture(), alpha);
+                    Assert.True(largest <= 1, $"It opens with differences of up to {largest}.");
+                    if (type != null)
+                    {
+                        Assert.Equal(type.Kind, TextureType.Detect(file).Kind);
+                    }
+
+                    // For this one the converter sets the flag for transparency, although the file has none. This plugin does not.
+                    if (name != "alpha_adshq")
+                    {
+                        SavingTests.SavesLike(file, name, type ?? TextureType.Get(TextureKind.Data));
+                    }
+                }
+                catch (Exception e)
+                {
+                    problems.Add($"{name}: {e.Message}");
+                }
+            });
+            Assert.True(problems.IsEmpty, string.Join(Environment.NewLine, problems.Order()));
+        }
+        finally
+        {
+            Directory.Delete(folder, recursive: true);
+        }
+    }
+
     /// <summary>Lets the converter from DayZ Tools read files that this encoder wrote.</summary>
     [Needs("OPENPAA_IMAGETOPAA")]
     public void BohemiasConverterReadsSavedFiles()
     {
-        string converter = Environment.GetEnvironmentVariable("OPENPAA_IMAGETOPAA")!;
         string folder = Directory.CreateTempSubdirectory("OpenPAA").FullName;
         try
         {
@@ -99,21 +147,7 @@ public class LocalTests(ITestOutputHelper output)
                 string name = $"{job.type.Kind}-{job.format}-{job.source}";
                 byte[] saved = PaaEncoder.Encode(Fixture.Png(job.source), job.type, job.format);
                 File.WriteAllBytes(Path.Combine(folder, name + ".paa"), saved);
-                ProcessStartInfo start = new(converter, [name + ".paa", name])
-                {
-                    WorkingDirectory = folder, CreateNoWindow = true, RedirectStandardInput = true, RedirectStandardOutput = true, RedirectStandardError = true,
-                };
-                using Process process = Process.Start(start)!;
-                process.StandardInput.Close();
-                process.OutputDataReceived += (_, _) => { };
-                process.ErrorDataReceived += (_, _) => { };
-                process.BeginOutputReadLine();
-                process.BeginErrorReadLine();
-                if (!process.WaitForExit(20_000))
-                {
-                    process.Kill();
-                }
-
+                Convert(folder, name + ".paa", name);
                 string result = Path.Combine(folder, name);
                 if (!File.Exists(result))
                 {
@@ -134,6 +168,24 @@ public class LocalTests(ITestOutputHelper output)
         finally
         {
             Directory.Delete(folder, recursive: true);
+        }
+    }
+
+    private static void Convert(string folder, string from, string to)
+    {
+        ProcessStartInfo start = new(Environment.GetEnvironmentVariable("OPENPAA_IMAGETOPAA")!, [from, to])
+        {
+            WorkingDirectory = folder, CreateNoWindow = true, RedirectStandardInput = true, RedirectStandardOutput = true, RedirectStandardError = true,
+        };
+        using Process process = Process.Start(start)!;
+        process.StandardInput.Close();
+        process.OutputDataReceived += (_, _) => { };
+        process.ErrorDataReceived += (_, _) => { };
+        process.BeginOutputReadLine();
+        process.BeginErrorReadLine();
+        if (!process.WaitForExit(20_000))
+        {
+            process.Kill();
         }
     }
 

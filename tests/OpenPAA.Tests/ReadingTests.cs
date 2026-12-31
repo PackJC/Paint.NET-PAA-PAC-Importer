@@ -3,7 +3,7 @@ using Xunit;
 
 namespace OpenPAA.Tests;
 
-/// <summary>Files made by the converter in DayZ Tools, compared with how that converter reads them.</summary>
+/// <summary>Files in every format, compared with what Fixtures/make_fixtures.py says they must look like.</summary>
 public class ReadingTests
 {
     [Theory]
@@ -29,7 +29,7 @@ public class ReadingTests
     [InlineData("legacy_tdxt3")]
     [InlineData("legacy_tdxt4")]
     [InlineData("legacy_targb8888")]
-    public void LooksTheSameAsInBohemiasConverter(string name) =>
+    public void ReadsEveryFormat(string name) =>
         Assert.InRange(Compare.Largest(Fixture.Png(name + ".png"), Fixture.Paa(name + ".paa").DecodePicture()), 0, 1);
 
     /// <summary>These open without transparency on purpose, because it only repeats a colour channel or is not stored.</summary>
@@ -37,7 +37,7 @@ public class ReadingTests
     [InlineData("alpha_dt")]
     [InlineData("alpha_adshq")]
     [InlineData("normal_novhq")]
-    public void HasTheSameColorsAsInBohemiasConverter(string name)
+    public void ReadsTheColorsOfFormatsWithoutAlpha(string name)
     {
         Image32 picture = Fixture.Paa(name + ".paa").DecodePicture();
         Assert.InRange(Compare.Largest(Fixture.Png(name + ".png"), picture, alpha: false), 0, 1);

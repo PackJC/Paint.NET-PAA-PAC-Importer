@@ -1,6 +1,6 @@
 # PAA and PAC file type for Paint.NET
 
-Opens and saves DayZ and Arma textures (`.paa`) in Paint.NET, so you can edit a texture without converting it first. Old palette textures (`.pac`) can be opened.
+Opens and saves DayZ and Arma textures (`.paa`) in Paint.NET, so you can edit a texture without converting it first. Old palette textures (`.pac`) can be opened. [Not affiliated with Bohemia Interactive.](#not-affiliated-with-bohemia-interactive)
 
 ## Requirements
 
@@ -84,7 +84,9 @@ The plugin is then `bin\Release\net11.0-windows\OpenPAA.dll`.
 dotnet test tests/OpenPAA.Tests
 ```
 
-Two tests are skipped unless you say where to find things that cannot be in this repository:
+The test files are made by `tests/OpenPAA.Tests/Fixtures/make_fixtures.py`. None of them come from a game or from DayZ Tools.
+
+Three tests are skipped unless you say where to find things that cannot be in this repository:
 
 | Variable | Set it to |
 | --- | --- |
@@ -93,6 +95,12 @@ Two tests are skipped unless you say where to find things that cannot be in this
 | `OPENPAA_IMAGETOPAA` | the full path of `ImageToPAA.exe` from DayZ Tools |
 
 The code in `Paa` reads and writes the format and does not need Paint.NET. The code in `Plugin` connects it to Paint.NET.
+
+## Not affiliated with Bohemia Interactive
+
+This is a free, fan-made plugin. It is not affiliated with or authorized by Bohemia Interactive a.s. Bohemia Interactive, ARMA, DAYZ and all associated logos and designs are trademarks or registered trademarks of Bohemia Interactive a.s.
+
+It contains nothing from their games or tools.
 
 ## License
 

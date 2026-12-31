@@ -10,6 +10,8 @@ internal static class Fixture
 {
     private static readonly string Folder = Path.Combine(AppContext.BaseDirectory, "Fixtures");
 
+    public static string[] Names(string pattern) => Directory.GetFiles(Folder, pattern).Select(f => Path.GetFileNameWithoutExtension(f)).ToArray();
+
     public static byte[] Bytes(string name) => File.ReadAllBytes(Path.Combine(Folder, name));
 
     public static PaaFile Paa(string name) => PaaFile.Read(Bytes(name), name.EndsWith(".pac"));

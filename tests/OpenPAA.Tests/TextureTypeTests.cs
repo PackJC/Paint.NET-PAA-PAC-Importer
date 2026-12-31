@@ -48,6 +48,6 @@ public class TextureTypeTests
     [InlineData("normal_novhq")]
     [InlineData("normal_no")]
     [InlineData("normal_ns")]
-    public void RecognisesFilesFromBohemiasConverter(string name) =>
+    public void RecognisesFilesByTheirContents(string name) =>
         Assert.Equal(TextureType.FromFileName(name + ".paa")!.Kind, TextureType.Detect(Fixture.Paa(name + ".paa")).Kind);
 }
